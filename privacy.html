@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="Политика конфиденциальности ООО «ВЕЛЕС» — обработка персональных данных на сайте компании.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Политика конфиденциальности — ООО «ВЕЛЕС»</title>
+<link rel="icon" href="veles_favicon.png" type="image/png">
+
+<style>
+  :root{
+    --bg:#f4efe7; --card:#fffdf8; --ink:#1a1815; --muted:#7d7264;
+    --accent:#2a251e; --accent-2:#6b5d48; --btn-fg:#f4efe7;
+    --line:rgba(42,37,30,.16);
+    --shadow:0 10px 40px rgba(42,37,30,.12);
+    --radius:18px;
+  }
+  [data-theme="dark"]{
+    --bg:#171310; --card:#221c15; --ink:#efe8dc; --muted:#a89b86;
+    --accent:#d9c9a8; --accent-2:#8a7a5f; --btn-fg:#171310;
+    --line:rgba(217,201,168,.16);
+    --shadow:0 10px 40px rgba(0,0,0,.45);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;transition:background .3s,color .3s}
+  .container{max-width:900px;margin:0 auto;padding:0 24px}
+
+  header{position:sticky;top:0;z-index:100;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 75%,transparent);border-bottom:1px solid var(--line)}
+  .header__inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.08em;color:var(--accent);text-decoration:none}
+  .theme-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1.1rem;display:grid;place-items:center;transition:transform .2s}
+  .theme-btn:hover{transform:rotate(-15deg)}
+
+  main{padding:50px 0 70px}
+  h1{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-bottom:8px}
+  .doc-date{color:var(--muted);font-size:.9rem;margin-bottom:36px}
+  h2{font-size:1.2rem;font-weight:800;margin:32px 0 10px}
+  p,li{margin-bottom:10px;color:var(--ink)}
+  .policy p, .policy li{color:var(--muted)}
+  .policy strong{color:var(--ink)}
+  ul{padding-left:22px}
+  .policy a{color:var(--accent);font-weight:600}
+
+  footer{margin-top:60px;background:linear-gradient(135deg,#1a1815,#4a4036);color:#f4efe7;padding:36px 0;text-align:center;font-size:.9rem}
+  [data-theme="dark"] footer{background:linear-gradient(135deg,#0f0c09,#241f19)}
+  footer a{color:#f4efe7}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container header__inner">
+    <a href="veles.html" class="logo">ВЕЛЕС</a>
+    <button class="theme-btn" id="themeToggle" aria-label="Переключить тему">🌙</button>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <h1>Политика конфиденциальности</h1>
+    <p class="doc-date">Редакция от 8 декабря 2026 г.</p>
+
+    <div class="policy">
+
+      <h2>1. Общие положения</h2>
+      <p>Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей сайта ООО «ВЕЛЕС» (далее — Оператор, Компания) в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
+      <p>Используя сайт и отправляя любую из форм, пользователь подтверждает согласие с условиями настоящей Политики.</p>
+
+      <h2>2. Сведения об Операторе</h2>
+      <ul>
+        <li>Наименование: ООО «ВЕЛЕС»</li>
+        <li>ИНН: 7113502050</li>
+        <li>Адрес: 644010, г. Омск, ул. Учебная, д. 83, офис 209</li>
+        <li>Телефон: <a href="tel:+79048278095">+7 (904) 827-80-95</a></li>
+        <li>E-mail для обращений по вопросам персональных данных: <a href="mailto:velesavto1@gmail.com">velesavto1@gmail.com</a></li>
+      </ul>
+
+      <h2>3. Какие данные собираются</h2>
+      <p>Оператор обрабатывает данные, которые пользователь указывает самостоятельно в формах сайта:</p>
+      <ul>
+        <li>фамилия, имя, отчество;</li>
+        <li>название компании (для форм клиентов и перевозчиков);</li>
+        <li>номер телефона;</li>
+        <li>адрес электронной почты;</li>
+        <li>текст сообщения;</li>
+        <li>резюме и содержащиеся в нём данные (для формы «Карьера»).</li>
+      </ul>
+      <p>Дополнительно на сайте используется локальное хранилище браузера (localStorage) для сохранения выбранной цветовой темы. Эти данные не содержат персональной информации и не передаются третьим лицам.</p>
+
+      <h2>4. Цели обработки</h2>
+      <ul>
+        <li>связь с пользователем по оставленной заявке (для клиентов и перевозчиков);</li>
+        <li>рассмотрение откликов на вакансии и связь с кандидатами;</li>
+        <li>заключение и исполнение договоров перевозки и экспедиции;</li>
+        <li>ответы на обращения пользователей.</li>
+      </ul>
+
+      <h2>5. Правовые основания</h2>
+      <p>Обработка осуществляется на основании согласия субъекта персональных данных, выраженного путём отправки соответствующей формы (ст. 6 ч. 1 п. 1 152-ФЗ), а также для исполнения договора, стороной которого является субъект персональных данных.</p>
+
+      <h2>6. Передача данных третьим лицам</h2>
+      <p>Данные из форм сайта передаются через сервис приёма заявок <strong>Formspree</strong>, который обеспечивает их доставку Оператору на корпоративную электронную почту. Formspree обрабатывает данные как обработчик по поручению Оператора. Сервис находится за пределами Российской Федерации, поэтому осуществляется трансграничная передача персональных данных.</p>
+      <p>Оператор не продаёт и не передаёт персональные данные третьим лицам в иных целях, кроме предусмотренных настоящей Политикой и требованиями законодательства.</p>
+
+      <h2>7. Сроки хранения и уничтожения</h2>
+      <p>Данные из заявок хранятся в электронной почте Оператора до достижения целей обработки, но не дольше 3 лет с момента обращения. Резюме кандидатов хранятся не дольше 1 года с даты отклика, после чего удаляются, если кандидат не принят на работу и не дал согласия на дальнейшее хранение.</p>
+
+      <h2>8. Права пользователя</h2>
+      <p>В соответствии с 152-ФЗ пользователь имеет право:</p>
+      <ul>
+        <li>получать информацию об обработке своих персональных данных;</li>
+        <li>требовать уточнения, блокирования или уничтожения данных, если они неполны, устарели или обрабатываются незаконно;</li>
+        <li>отозвать согласие на обработку в любой момент;</li>
+        <li>обжаловать действия Оператора в Роскомнадзоре или в суде.</li>
+      </ul>
+      <p>Для реализации прав достаточно направить запрос на адрес <a href="mailto:velesavto1@gmail.com">velesavto1@gmail.com</a>. Ответ предоставляется в течение 10 рабочих дней.</p>
+
+      <h2>9. Защита данных</h2>
+      <p>Оператор принимает необходимые правовые, организационные и технические меры для защиты персональных данных от неправомерного доступа, изменения, копирования и распространения.</p>
+
+      <h2>10. Изменения Политики</h2>
+      <p>Оператор вправе изменять настоящую Политику. Актуальная редакция всегда размещена на этой странице.</p>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 ООО «ВЕЛЕС» · ИНН 7113502050 · <a href="veles.html">На главную</a>
+  </div>
+</footer>
+
+<script>
+  const themeBtn = document.getElementById('themeToggle');
+  if (localStorage.getItem('veles-theme') === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    themeBtn.textContent = '☀️';
+  }
+  themeBtn.addEventListener('click', () => {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+    themeBtn.textContent = dark ? '🌙' : '☀️';
+    localStorage.setItem('veles-theme', dark ? 'light' : 'dark');
+  });
+</script>
+
+</body>
+</html>

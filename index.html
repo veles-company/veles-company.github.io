@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="ООО «ВЕЛЕС» — транспортная экспедиционная компания. Грузоперевозки по России. Омск, ул. Учебная, 83.">
+<meta name="keywords" content="грузоперевозки, логистика, доставка грузов, ВЕЛЕС, Омск, транспортная экспедиционная компания">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ООО «ВЕЛЕС» — Везём Вместе!</title>
+<link rel="icon" href="veles_favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="veles_favicon.png">
+
+<style>
+  :root{
+    --bg:#f4efe7; --card:#fffdf8; --ink:#1a1815; --muted:#7d7264;
+    --accent:#2a251e; --accent-2:#6b5d48; --btn-fg:#f4efe7;
+    --line:rgba(42,37,30,.16);
+    --shadow:0 10px 40px rgba(42,37,30,.12);
+    --radius:18px;
+  }
+  [data-theme="dark"]{
+    --bg:#171310; --card:#221c15; --ink:#efe8dc; --muted:#a89b86;
+    --accent:#d9c9a8; --accent-2:#8a7a5f; --btn-fg:#171310;
+    --line:rgba(217,201,168,.16);
+    --shadow:0 10px 40px rgba(0,0,0,.45);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;transition:background .3s,color .3s}
+  .container{max-width:1140px;margin:0 auto;padding:0 24px}
+  section{padding:70px 0}
+  h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-bottom:14px}
+  .sub{color:var(--muted);max-width:620px;margin-bottom:40px}
+
+  /* Плавный отступ при переходе по якорям, чтобы заголовок не прятался под шапкой */
+  [id]{scroll-margin-top:90px}
+
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.08);opacity:1}}
+
+  header{position:sticky;top:0;z-index:100;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 75%,transparent);border-bottom:1px solid var(--line)}
+  .header__inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.08em;color:var(--accent);text-decoration:none;flex-shrink:0}
+  .header__list{display:flex;align-items:center;list-style:none;gap:14px;flex-wrap:wrap;justify-content:center}
+  .header__link{color:var(--muted);text-decoration:none;font-size:.88rem;white-space:nowrap;transition:color .2s}
+  .header__link:hover{color:var(--accent)}
+  .header__link.active{color:var(--accent);font-weight:600}
+  .header__cta{padding:9px 18px;border-radius:12px;background:var(--accent);color:var(--btn-fg) !important;font-weight:600;box-shadow:var(--shadow);white-space:nowrap}
+  .theme-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1.1rem;display:grid;place-items:center;transition:transform .2s;flex-shrink:0}
+  .theme-btn:hover{transform:rotate(-15deg)}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:0;padding:6px}
+  .hamburger span{width:26px;height:3px;background:var(--ink);border-radius:2px;transition:.3s}
+  .hamburger.active span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .hamburger.active span:nth-child(2){opacity:0}
+  .hamburger.active span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  @media(max-width:1100px){
+    .header__link{font-size:.8rem}
+    .header__list{gap:10px}
+  }
+  @media(max-width:960px){
+    .header__list_navigation{position:fixed;top:68px;left:0;right:0;flex-direction:column;background:var(--card);padding:24px;gap:16px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);transform:translateY(-130%);transition:.35s;z-index:99}
+    .header__list_navigation.open{transform:none}
+    .hamburger{display:flex}
+    .header__cta{display:none}
+  }
+
+  .hero{padding:0}
+  .hero__wrap{
+    position:relative;min-height:560px;display:grid;place-items:center;text-align:center;overflow:hidden;
+    background:linear-gradient(120deg,#14110d,#2a251e 55%,#4a4036);
+  }
+  .hero__video{position:absolute;inset:0;overflow:hidden}
+  .hero__video video{width:100%;height:100%;object-fit:cover}
+  .hero__video::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(20,17,13,.55),rgba(20,17,13,.35) 50%,rgba(20,17,13,.55))}
+  .hero__logo{position:relative;z-index:2;width:175px;height:175px;object-fit:contain;background:#fff;padding:22px;border-radius:22px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.35));margin-bottom:26px}
+  .hero__title{position:relative;z-index:1;color:#f4efe7;font-size:clamp(1.7rem,4.6vw,3.4rem);font-weight:800;letter-spacing:.04em;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+  .hero__title small{display:block;font-size:.45em;font-weight:400;letter-spacing:.02em;margin-top:10px;opacity:.9}
+
+  .about__content{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start}
+  #russiaMap{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);z-index:1}
+  #russiaMap iframe{display:block;width:100%;height:420px;border:0}
+  .map-hint{margin-top:12px;color:var(--muted);font-size:.85rem}
+  .description__item{margin-bottom:10px;color:var(--muted);padding-left:22px;position:relative}
+  .description__item::before{content:"";position:absolute;left:0;top:9px;width:10px;height:10px;border-radius:50%;background:var(--accent-2)}
+  .description__text{margin-top:18px;font-weight:700;font-size:1.1rem}
+  .blue{color:var(--accent);font-weight:700}
+  @media(max-width:800px){.about__content{grid-template-columns:1fr}}
+
+  .partners{padding-bottom:30px}
+  .partners__title{text-align:center;margin-bottom:36px}
+  .marquee{overflow:hidden;position:relative;padding:10px 0;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .marquee__track{display:flex;width:max-content;animation:scroll 45s linear infinite}
+  .marquee:hover .marquee__track{animation-play-state:paused}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .marquee__group{display:flex;gap:24px;padding-right:24px;flex-shrink:0}
+  .partner{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 28px;display:grid;place-items:center;box-shadow:var(--shadow);flex-shrink:0}
+  .partner img{height:56px;width:auto;object-fit:contain;display:block;
+    filter:grayscale(1);opacity:.7;transition:filter .3s,opacity .3s}
+  .partner:hover img{filter:grayscale(0);opacity:1}
+
+  /* ===== О компании ===== */
+  .innumbers{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .brand-statement{max-width:860px;margin:0 auto;font-size:1.05rem;color:var(--ink)}
+  .brand-statement p{margin-bottom:14px}
+  .brand-statement .statement-title{font-size:clamp(1.15rem,2.2vw,1.5rem);font-weight:800;margin-bottom:16px}
+  .quality-list{list-style:none;margin:6px 0 18px;display:grid;gap:8px;text-align:left;padding-left:6px}
+  .quality-list li{padding-left:26px;position:relative;color:var(--muted)}
+  .quality-list li::before{content:"•";position:absolute;left:0;top:0;color:var(--accent-2);font-weight:800}
+
+  /* ===== Документы ===== */
+  .docs__box{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+  .btn-download{
+    display:inline-flex;align-items:center;gap:10px;padding:15px 36px;border-radius:12px;
+    background:var(--accent);color:var(--btn-fg);font-weight:700;text-decoration:none;
+    box-shadow:var(--shadow);transition:transform .2s
+  }
+  .btn-download:hover{transform:translateY(-2px)}
+
+  /* ===== Миссия ===== */
+  .mission{position:relative;overflow:hidden}
+  .mission__watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(420px,60%);opacity:.06;pointer-events:none}
+  [data-theme="dark"] .mission__watermark{opacity:.12;filter:invert(1)}
+  .mission__text{position:relative;font-size:clamp(1.2rem,2.4vw,1.7rem);font-weight:700;max-width:820px;margin:0 auto;text-align:center}
+
+  /* ===== Ценности и FAQ ===== */
+  .value{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow)}
+  .value__head{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;padding:20px 24px;cursor:pointer;font:inherit;font-weight:700;color:var(--ink);text-align:left}
+  .value__icon{transition:transform .3s;color:var(--accent-2);font-size:1.2rem}
+  .value.open .value__icon{transform:rotate(90deg)}
+  .main-text{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s;padding:0 24px;color:var(--muted)}
+  .value.open .main-text{max-height:220px;padding:0 24px 20px}
+
+  /* ===== Отзывы ===== */
+  .reviews__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .review-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+  .review-stars{color:#d9a441;letter-spacing:2px}
+  .review-text{color:var(--muted);font-size:.95rem}
+  .review-author{margin-top:auto;display:flex;align-items:center;gap:12px}
+  .review-avatar{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--btn-fg);display:grid;place-items:center;font-weight:800;flex-shrink:0}
+  .review-name{font-weight:700;font-size:.95rem}
+  .review-role{color:var(--muted);font-size:.82rem}
+  .review-ati{margin-top:4px;font-size:.8rem;color:var(--muted)}
+  .review-ati a{color:var(--accent);font-weight:600;text-decoration:none}
+
+  .tab__btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:30px}
+  .contact__tab{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;cursor:pointer;transition:.25s;box-shadow:var(--shadow)}
+  .contact__tab.active{border-color:var(--accent-2);background:color-mix(in srgb,var(--accent) 8%,var(--card))}
+  .tab__title{margin-bottom:6px}
+  .tab__descr{color:var(--muted);font-size:.9rem}
+  .form-wrapper{display:none}
+  .form-wrapper.show{display:block}
+  .cooperation__form{max-width:640px;display:grid;gap:14px}
+  .cooperation__input{width:100%;padding:14px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;transition:border-color .2s}
+  .cooperation__input:focus{outline:none;border-color:var(--accent-2)}
+  textarea.cooperation__input{min-height:110px;resize:vertical}
+  .cooperation__button{padding:15px;border:0;border-radius:12px;cursor:pointer;font:inherit;font-weight:700;background:var(--accent);color:var(--btn-fg);box-shadow:var(--shadow);transition:transform .2s;justify-self:start;padding-inline:36px}
+  .cooperation__button:hover{transform:translateY(-2px)}
+  .cooperation__button:disabled{opacity:.6;cursor:wait}
+  .agreement-text{font-size:.8rem;color:var(--muted)}
+  .agreement-text a{color:var(--accent);font-weight:600}
+  .form-ok,.form-err{display:none;margin-top:4px;padding:14px;border-radius:12px;font-weight:600;font-size:.9rem}
+  .form-ok{background:rgba(46,160,84,.12);color:#2c8a4e}
+  [data-theme="dark"] .form-ok{background:rgba(46,160,84,.18);color:#7ecb95}
+  .form-err{background:rgba(176,81,46,.12);color:#a04424}
+  [data-theme="dark"] .form-err{background:rgba(176,81,46,.2);color:#e0a08a}
+
+  .resume__list{padding:14px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+  .carrier__link{color:var(--accent);font-weight:600}
+
+  footer{background:linear-gradient(135deg,#1a1815,#4a4036);color:#f4efe7;padding:50px 0 30px}
+  [data-theme="dark"] footer{background:linear-gradient(135deg,#0f0c09,#241f19)}
+  .footer__inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px}
+  .footer__logo{height:56px;object-fit:contain;margin-bottom:14px;display:block}
+  .footer__title{margin-bottom:12px}
+  .footer__link,.department__link{color:#f4efe7;text-decoration:none;opacity:.9}
+  .footer__link:hover,.department__link:hover{opacity:1}
+  .office__list,.department__contacts{list-style:none;display:grid;gap:6px;margin-bottom:10px}
+  .office__span,.link-add{opacity:.75;font-size:.9rem}
+  .department-name{display:block;font-weight:700;margin-bottom:10px}
+  .footer__copyright{grid-column:1/-1;opacity:.7;font-size:.85rem;text-align:center;margin-top:10px}
+  .footer__copyright a{color:#f4efe7}
+
+  /* ===== Плавающие кнопки ===== */
+  .max-fab{position:fixed;right:22px;bottom:22px;z-index:95;width:58px;height:58px;border-radius:50%;
+    background:linear-gradient(135deg,#1a1815,#4a4036);color:#f4efe7;display:grid;place-items:center;
+    font-weight:800;font-size:1.15rem;text-decoration:none;box-shadow:0 8px 26px rgba(26,24,21,.4);
+    transition:transform .2s}
+  .max-fab:hover{transform:scale(1.08)}
+  .max-fab span{position:absolute;right:70px;white-space:nowrap;background:var(--accent);color:var(--btn-fg);
+    padding:8px 14px;border-radius:10px;font-size:.85rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s}
+  .max-fab:hover span{opacity:1}
+  .to-top{position:fixed;right:30px;bottom:96px;z-index:95;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow);
+    opacity:0;pointer-events:none;transform:translateY(10px);transition:.3s}
+  .to-top.show{opacity:1;pointer-events:auto;transform:none}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:.6s ease}
+  .reveal.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div id="preloader" style="position:fixed;inset:0;z-index:999;background:var(--bg);display:grid;place-items:center;transition:opacity .4s">
+  <img src="veles_favicon.png" style="width:80px;animation:pulse 1.2s ease infinite" alt="Загрузка">
+</div>
+
+<header>
+  <div class="container header__inner">
+    <a href="#" class="logo">ВЕЛЕС</a>
+    <ul class="header__list header__list_navigation" id="menu">
+      <li><a href="#company" class="header__link">О Компании</a></li>
+      <li><a href="#mission" class="header__link">Наша миссия</a></li>
+      <li><a href="#values" class="header__link">Наши ценности</a></li>
+      <li><a href="#reviews" class="header__link">Отзывы</a></li>
+      <li><a href="#faq" class="header__link">Частые вопросы</a></li>
+      <li><a href="#cooperation" class="header__link">Сотрудничество</a></li>
+      <li><a href="#carrier" class="header__link">Карьера</a></li>
+      <li><a href="#footer" class="header__link">Контакты</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="theme-btn" id="themeToggle" aria-label="Переключить тему">🌙</button>
+      <a href="#cooperation" class="header__link header__cta">Оставить заявку</a>
+      <button class="hamburger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero__wrap">
+      <div class="hero__video"><video autoplay muted loop playsinline src="video.mp4"></video></div>
+      <div style="position:relative;z-index:1;display:grid;justify-items:center">
+        <img src="veles_favicon.png" alt="Логотип ВЕЛЕС" class="hero__logo">
+        <h1 class="hero__title">Транспортная Экспедиционная Компания<small>ООО «ВЕЛЕС» — Везём Вместе</small></h1>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <h2 class="reveal">О нас</h2>
+      <div class="about__content">
+        <div class="reveal">
+          <div id="russiaMap">
+            <iframe
+              src="https://yandex.ru/map-widget/v1/?ll=73.391398%2C54.976840&z=16&pt=73.391398,54.976840,pm2rdm"
+              width="100%" height="420" frameborder="0" allowfullscreen="true"
+              title="ООО «ВЕЛЕС» на карте: Омск, ул. Учебная, 83"
+              loading="lazy"></iframe>
+          </div>
+          <p class="map-hint">Омск, ул. Учебная, 83 — офис ООО «ВЕЛЕС». Карту можно двигать и приближать.</p>
+        </div>
+        <div class="about__description reveal">
+          <h2 class="description__title">ТЭК <span class="blue">ВЕЛЕС</span> —</h2>
+          <p class="description__item">это автомобильные грузоперевозки по России с соблюдением сроков;</p>
+          <p class="description__item">это команда профессионалов с многолетним опытом работы в логистике;</p>
+          <p class="description__item">это мониторинг транспорта 24/7 в реальном времени;</p>
+          <p class="description__item">это собственный автопарк различной грузоподъёмности, включая рефрижераторы.</p>
+          <p class="description__text">Мы создаём надёжные комплексные решения для доставки вашего груза. <span class="blue">Везём вместе.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="partners">
+    <div class="container">
+      <h2 class="partners__title reveal">Нам доверяют свой груз</h2>
+    </div>
+    <div class="marquee reveal">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <div class="partner"><img src="pepsico.png" alt="PepsiCo"></div>
+          <div class="partner"><img src="abi.png" alt="ABI Product"></div>
+          <div class="partner"><img src="danone.png" alt="Danone"></div>
+          <div class="partner"><img src="baltberg.png" alt="Балтийский Берег"></div>
+          <div class="partner"><img src="morozko.png" alt="Морозко"></div>
+          <div class="partner"><img src="abinbev.png" alt="ABInBev / EFES"></div>
+          <div class="partner"><img src="baltika.png" alt="Балтика"></div>
+          <div class="partner"><img src="verniy.png" alt="Верный"></div>
+          <div class="partner"><img src="x5.png" alt="X5 Group"></div>
+          <div class="partner"><img src="magnit.png" alt="Магнит"></div>
+          <div class="partner"><img src="kolomenskiy.png" alt="Коломенский"></div>
+          <div class="partner"><img src="metro.png" alt="METRO"></div>
+          <div class="partner"><img src="askona.png" alt="Askona"></div>
+          <div class="partner"><img src="frutonyanya.png" alt="ФрутоНяня"></div>
+          <div class="partner"><img src="solovey.png" alt="Соловей"></div>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <div class="partner"><img src="pepsico.png" alt=""></div>
+          <div class="partner"><img src="abi.png" alt=""></div>
+          <div class="partner"><img src="danone.png" alt=""></div>
+          <div class="partner"><img src="baltberg.png" alt=""></div>
+          <div class="partner"><img src="morozko.png" alt=""></div>
+          <div class="partner"><img src="abinbev.png" alt=""></div>
+          <div class="partner"><img src="baltika.png" alt=""></div>
+          <div class="partner"><img src="verniy.png" alt=""></div>
+          <div class="partner"><img src="x5.png" alt=""></div>
+          <div class="partner"><img src="magnit.png" alt=""></div>
+          <div class="partner"><img src="kolomenskiy.png" alt=""></div>
+          <div class="partner"><img src="metro.png" alt=""></div>
+          <div class="partner"><img src="askona.png" alt=""></div>
+          <div class="partner"><img src="frutonyanya.png" alt=""></div>
+          <div class="partner"><img src="solovey.png" alt=""></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- О компании -->
+  <section class="innumbers" id="company">
+    <div class="container">
+      <div class="brand-statement reveal">
+        <p class="statement-title">О компании</p>
+        <p>На сегодняшний день компания имеет филиалы в Москве и Омске. Наша география включает 360 городов доставки. Мы располагаем более чем двумястами единиц автотранспорта евростандарта зарубежного и российского производства, грузоподъёмностью до 30 тонн, объёмом кузова от 15 до 120 м³.</p>
+        <p>Большой опыт, полученный на российском рынке грузоперевозок, — лучшая гарантия стабильности и качества нашего сервиса.</p>
+        <p><strong>Мы уделяем огромное внимание качеству предоставляемых услуг, а именно:</strong></p>
+        <ul class="quality-list">
+          <li>Точное соблюдение сроков доставки;</li>
+          <li>Своевременная подача автотранспорта на погрузку и выгрузку;</li>
+          <li>Гарантия сохранности грузов;</li>
+          <li>Возмещение ущерба, причинённого грузоотправителю, в размере стоимости груза;</li>
+          <li>Высококвалифицированные экипажи: все водители нашей компании отличаются ответственностью, хорошим знанием регионов и многолетним опытом работы;</li>
+          <li>Перед выездом на маршрут вся техника проходит обязательный технический контроль, имеет страховой полис и талон технического осмотра;</li>
+          <li>Все автомобили застрахованы, имеют лицензии и санитарные паспорта;</li>
+          <li>Отслеживание грузов: наш автопарк оснащён системой GPS-навигации;</li>
+          <li>Налаженная система бухгалтерского учёта, система скидок, отсрочка платежа;</li>
+          <li>Конкурентные тарифы.</li>
+        </ul>
+        <p>Высокий уровень сервиса и ответственности — основа для построения долгосрочных и взаимовыгодных отношений с нашими партнёрами.</p>
+        <p>Мы всегда готовы вести с Вами конструктивные переговоры и предоставить тарифы по интересующим Вас направлениям на перевозку любых грузов.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Миссия -->
+  <section class="mission" id="mission">
+    <div class="container">
+      <img src="veles_favicon.png" alt="" class="mission__watermark" aria-hidden="true">
+      <blockquote>
+        <p class="mission__text reveal">«Наша миссия — соединять бизнес с надёжными перевозчиками: честные ставки, документы без бюрократии и оплата точно в срок»</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Ценности -->
+  <section class="values" id="values">
+    <div class="container">
+      <h2 class="reveal">Наши ценности</h2>
+      <div class="values__content">
+        <div class="value open reveal">
+          <button class="value__head" onclick="toggleValue(this)"><span class="value__icon">›</span> Безопасность</button>
+          <p class="main-text">Безопасность сотрудников, клиентов и грузов, соблюдение правил охраны труда.</p>
+        </div>
+        <div class="value reveal">
+          <button class="value__head" onclick="toggleValue(this)"><span class="value__icon">›</span> Профессионализм</button>
+          <p class="main-text">Профессионализм во всех аспектах работы, качественное выполнение задач.</p>
+        </div>
+        <div class="value reveal">
+          <button class="value__head" onclick="toggleValue(this)"><span class="value__icon">›</span> Клиентоориентированность</button>
+          <p class="main-text">Фокус на потребности клиентов, индивидуальные решения и высокий уровень сервиса.</p>
+        </div>
+        <div class="value reveal">
+          <button class="value__head" onclick="toggleValue(this)"><span class="value__icon">›</span> Ответственность</button>
+          <p class="main-text">Ответственность за результаты работы. Прозрачность и честность.</p>
+        </div>
+        <div class="value reveal">
+          <button class="value__head" onclick="toggleValue(this)"><span class="value__icon">›</span> Уважение</button>
+          <p class="main-text">Уважение к сотрудникам, клиентам и их мнениям. Доброжелательность в коллективе.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Отзывы перевозчиков и грузовладельцев -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <h2 class="reveal">Отзывы наших Перевозчиков и Грузовладельцев</h2>
+      <p class="sub reveal">Рекомендации с биржи грузоперевозок <a class="carrier__link" href="https://ati.su/firms/731943/rating" target="_blank" rel="noopener">ATI.su</a> — рейтинг компании открыт в нашем профиле.</p>
+      <div class="reviews__grid">
+
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«Надёжный и ответственный перевозчик: честные тарифы, своевременная подача и доставка, безупречный документооборот, отзывчивая команда и готовность решать любые логистические задачи.»</p>
+          <div class="review-author">
+            <div class="review-avatar">X</div>
+            <div>
+              <div class="review-name">X5 Retail Group</div>
+              <div class="review-role">Агро-Авто, ООО</div>
+            </div>
+          </div>
+          <div class="review-ati">Рекомендует <strong>Жорин Дмитрий</strong> · <a href="https://ati.su/firms/731943/rating" target="_blank" rel="noopener">ATI.su</a></div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«Ответственный перевозчик! Всё чётко, вовремя, без нареканий! Приятное общение с логистами и водителями! Рекомендуем к сотрудничеству!»</p>
+          <div class="review-author">
+            <div class="review-avatar">A</div>
+            <div>
+              <div class="review-name">APPIA Logistics</div>
+              <div class="review-role">Аппиа Лоджистикс, ООО</div>
+            </div>
+          </div>
+          <div class="review-ati">Рекомендует <strong>Калинин Виталий Дмитриевич</strong> · <a href="https://ati.su/firms/731943/rating" target="_blank" rel="noopener">ATI.su</a></div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«Надежная компания, ответственный подход к работе. Всё по заявке, всегда на связи. Приятно работать с такими партнёрами! Отдельное спасибо за своевременную оплату услуг!»</p>
+          <div class="review-author">
+            <div class="review-avatar">Х</div>
+            <div>
+              <div class="review-name">Харизма, ООО</div>
+              <div class="review-role">Перевозчик</div>
+            </div>
+          </div>
+          <div class="review-ati">Рекомендует <strong>Ефремов Денис</strong> · <a href="https://ati.su/firms/731943/rating" target="_blank" rel="noopener">ATI.su</a></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Частые вопросы -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <h2 class="reveal">Частые вопросы</h2>
+      <div class="reveal">
+        <div class="value open">
+          <button class="value__head" onclick="toggleValue(this)"><span class="value__icon">›</span> Как оформляются документы?</button>
+          <p class="main-text">Оформление простое: подписанный договор-заявка, ТТН и расписка. Оригиналы документов отправляем почтой, оплата — по оригиналам. Без бюрократии и лишних звонков.</p>
+        </div>
+        <div class="value">
+          <button class="value__head" onclick="toggleValue(this)"><span class="value__icon">›</span> Когда приходит оплата?</button>
+          <p class="main-text">У нас налаженная система бухгалтерского учёта, действует система скидок и отсрочка платежа. Условия оплаты обсуждаем индивидуально и соблюдаем их стабильно.</p>
+        </div>
+        <div class="value">
+          <button class="value__head" onclick="toggleValue(this)"><span class="value__icon">›</span> Работаете с рефрижераторами?</button>
+          <p class="main-text">Да. В нашем автопарке — более двухсот единиц транспорта евростандарта, включая рефрижераторы. Возим продукты, фарму и грузы в температурном режиме.</p>
+        </div>
+        <div class="value">
+          <button class="value__head" onclick="toggleValue(this)"><span class="value__icon">›</span> Вы сами грузим машину?</button>
+          <p class="main-text">Да, мы сами грузим машины партнёров — вам остаётся только доехать до точки. Это экономит время и упрощает работу на линии.</p>
+        </div>
+        <div class="value">
+          <button class="value__head" onclick="toggleValue(this)"><span class="value__icon">›</span> Как оставить заявку?</button>
+          <p class="main-text">Заполните форму в разделе «Сотрудничество» или напишите диспетчеру в MAX — кнопка в правом нижнем углу сайта. Ответим в рабочее время: пн–сб, 8:00–20:00.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contactus" id="cooperation">
+    <div class="container">
+      <h2 class="reveal">Сотрудничество</h2>
+      <div class="tab__btns">
+        <div class="contact__tab active reveal" data-tab="clients" onclick="showTab('clients', this)">
+          <h3 class="tab__title">Клиентам</h3>
+          <p class="tab__descr">Оставьте заявку, и наши менеджеры расскажут о стоимости и условиях перевозок</p>
+        </div>
+        <div class="contact__tab reveal" data-tab="partner" onclick="showTab('partner', this)">
+          <h3 class="tab__title">Перевозчикам</h3>
+          <p class="tab__descr">У вас есть свой автопарк и вы хотите стать нашим партнёром — оставьте заявку</p>
+        </div>
+      </div>
+
+      <div class="form-wrapper show" id="clients">
+        <form class="cooperation__form js-form" method="post">
+          <span class="form__name" style="font-weight:700">Заявка для клиентов</span>
+          <input class="cooperation__input" required name="ФИО" type="text" placeholder="Введите ваше ФИО">
+          <input class="cooperation__input" required name="Компания" type="text" placeholder="Введите название компании">
+          <input class="cooperation__input" required name="Телефон" type="tel" placeholder="Введите ваш телефон">
+          <input class="cooperation__input" required name="Email" type="email" placeholder="Введите ваш email">
+          <textarea class="cooperation__input" name="Сообщение" placeholder="Введите сообщение"></textarea>
+          <input type="hidden" name="Тип заявки" value="Клиент">
+          <span class="agreement-text">Заполняя форму, я даю согласие на обработку <a href="privacy.html" target="_blank">персональных данных</a> ООО «ВЕЛЕС».</span>
+          <button class="cooperation__button" type="submit">Отправить заявку</button>
+          <div class="form-ok">✅ Заявка отправлена! Свяжемся с вами в рабочее время (пн–сб, 8:00–20:00).</div>
+          <div class="form-err">⚠️ Не удалось отправить. Позвоните нам: +7 (904) 827-80-95</div>
+        </form>
+      </div>
+
+      <div class="form-wrapper" id="partner">
+        <form class="cooperation__form js-form" method="post">
+          <span class="form__name" style="font-weight:700">Заявка для перевозчиков</span>
+          <input class="cooperation__input" required name="ФИО" type="text" placeholder="Введите ваше ФИО">
+          <input class="cooperation__input" required name="Компания" type="text" placeholder="Введите название компании">
+          <input class="cooperation__input" required name="Телефон" type="tel" placeholder="Введите ваш телефон">
+          <input class="cooperation__input" required name="Email" type="email" placeholder="Введите ваш email">
+          <textarea class="cooperation__input" name="Сообщение" placeholder="Введите сообщение"></textarea>
+          <input type="hidden" name="Тип заявки" value="Перевозчик">
+          <span class="agreement-text">Заполняя форму, я даю согласие на обработку <a href="privacy.html" target="_blank">персональных данных</a> ООО «ВЕЛЕС».</span>
+          <button class="cooperation__button" type="submit">Отправить предложение</button>
+          <div class="form-ok">✅ Заявка отправлена! Логист свяжется с вами в рабочее время (пн–сб, 8:00–20:00).</div>
+          <div class="form-err">⚠️ Не удалось отправить. Позвоните нам: +7 (904) 827-80-95</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Карьера -->
+  <section class="carrier" id="carrier">
+    <div class="container">
+      <h2 class="reveal">Карьера</h2>
+      <h3 class="reveal" style="margin-bottom:14px">Хотите стать частью команды <span class="blue">ВЕЛЕС</span>?</h3>
+      <p class="reveal" style="color:var(--muted);margin-bottom:30px">
+        Отправьте своё резюме нашему специалисту по подбору персонала на адрес:
+        <a class="carrier__link" href="mailto:velesavto1@gmail.com">velesavto1@gmail.com</a>
+        или заполните форму ниже:
+      </p>
+      <form class="cooperation__form js-form reveal" method="post" enctype="multipart/form-data">
+        <input class="cooperation__input" required name="ФИО" type="text" placeholder="Введите ваше ФИО">
+        <input class="cooperation__input" required name="Телефон" type="tel" placeholder="Введите ваш телефон">
+        <select name="Вакансия" class="resume__list" required>
+          <option value="" disabled selected>Выберите вакансию</option>
+          <option value="driverC">Водитель-экспедитор категории С</option>
+          <option value="driverE">Водитель-экспедитор категории Е</option>
+          <option value="logist">Логист</option>
+          <option value="manager">Менеджер по продажам услуг</option>
+          <option value="mechanic">Механик</option>
+        </select>
+        <input class="cooperation__input" name="Резюме" type="file" accept=".pdf,.doc,.docx">
+        <span class="agreement-text">Заполняя форму, я даю согласие на обработку <a href="privacy.html" target="_blank">персональных данных</a> ООО «ВЕЛЕС».</span>
+        <button class="cooperation__button" type="submit">Откликнуться на вакансию</button>
+        <div class="form-ok">✅ Отклик отправлен! Специалист по персоналу свяжется с вами.</div>
+        <div class="form-err">⚠️ Не удалось отправить. Позвоните нам: +7 (904) 827-80-95</div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Документы -->
+  <section class="docs" id="docs">
+    <div class="container">
+      <h2 class="reveal">Документы</h2>
+      <div class="docs__box reveal">
+        <a class="btn-download" href="veles_card.pdf" download>📄 Скачать карточку компании (PDF)</a>
+        <a class="btn-download" href="dogovor_perevozchikam.pdf" download>📄 Скачать договор для перевозчиков (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div>
+        <img src="veles_logo_white.png" alt="ВЕЛЕС — везём вместе" class="footer__logo">
+        <h3 class="footer__title">Центральный офис</h3>
+        <ul class="office__list">
+          <li><a href="tel:+79048278095" class="footer__link">+7(3812)309120</a></li>
+          <li><a href="mailto:velesavto1@gmail.com" class="footer__link">velesavto1@gmail.com</a></li>
+        </ul>
+        <span class="office__span">644010, г. Омск, ул. Учебная, д. 83, офис 209</span>
+        <span class="office__span" style="display:block">Пн–Сб: 8:00–20:00</span>
+      </div>
+      <div>
+        <span class="department-name">Отдел логистики</span>
+        <ul class="department__contacts">
+          <li><a href="mailto:kirill.zemlyanoy@velesltd.org" class="department__link">kirill.zemlyanoy@velesltd.org</a></li>
+          <li><a href="tel:+79048278095" class="department__link">8 904 827-80-95</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="department-name">Отдел развития бизнеса</span>
+        <ul class="department__contacts">
+          <li><a href="mailto:velesavto1@gmail.com" class="department__link">velesavto1@gmail.com</a></li>
+          <li><a href="tel:+79048278095" class="department__link">+7 (904) 827-80-95</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="department-name">Отдел бухгалтерии</span>
+        <ul class="department__contacts">
+          <li><a href="mailto:velesavto4@gmail.com" class="department__link">velesavto4@gmail.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="department-name">Реквизиты</span>
+        <ul class="department__contacts">
+          <li>ООО «ВЕЛЕС»</li>
+          <li>ИНН 7113502050</li>
+          <li>Перевозки по всей России</li>
+        </ul>
+      </div>
+      <span class="footer__copyright">© 2026 ООО «ВЕЛЕС» · ИНН 7113502050 · <a href="privacy.html">Политика конфиденциальности</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- Плавающая кнопка MAX -->
+<a class="max-fab" href="https://max.ru/u/f9LHodD0cOLR65TZFFV0_hAQ7sQLEQ081psg40QZdgKRzYFg6MF5tX0h5aw" target="_blank" rel="noopener" aria-label="Написать диспетчеру в MAX">
+  M<span>Написать диспетчеру в MAX</span>
+</a>
+
+<!-- Кнопка наверх -->
+<button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+
+<script>
+  /* ===== Отправка форм ===== */
+  const FORMSPREE_URL = 'https://formspree.io/f/mljbyygz';
+  document.querySelectorAll('form.js-form').forEach(form => {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const btn = form.querySelector('.cooperation__button');
+      const ok = form.querySelector('.form-ok');
+      const err = form.querySelector('.form-err');
+      btn.disabled = true;
+      btn.dataset.label = btn.textContent;
+      btn.textContent = 'ОТПРАВЛЯЕМ...';
+      fetch(FORMSPREE_URL, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(r => { if (r.ok) { ok.style.display='block'; err.style.display='none'; form.reset(); } else { err.style.display='block'; ok.style.display='none'; } })
+      .catch(() => { err.style.display='block'; ok.style.display='none'; })
+      .finally(() => { btn.disabled=false; btn.textContent=btn.dataset.label; });
+    });
+  });
+
+  /* ===== Тёмная тема ===== */
+  const themeBtn = document.getElementById('themeToggle');
+  if (localStorage.getItem('veles-theme') === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    themeBtn.textContent = '☀️';
+  }
+  themeBtn.addEventListener('click', () => {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+    themeBtn.textContent = dark ? '🌙' : '☀️';
+    localStorage.setItem('veles-theme', dark ? 'light' : 'dark');
+  });
+
+  /* ===== Бургер-меню ===== */
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+  burger.addEventListener('click', () => { burger.classList.toggle('active'); menu.classList.toggle('open'); });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { burger.classList.remove('active'); menu.classList.remove('open'); }));
+
+  /* ===== Подсветка активного пункта меню при скролле ===== */
+  const menuLinks = [...document.querySelectorAll('#menu a')];
+  const sections = menuLinks
+    .map(a => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+  const spy = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) {
+        menuLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, {rootMargin: '-40% 0px -55% 0px'});
+  sections.forEach(s => spy.observe(s));
+
+  /* ===== Кнопка наверх ===== */
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    toTop.classList.toggle('show', window.scrollY > 600);
+  });
+  toTop.addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+
+  /* ===== Табы ===== */
+  function showTab(id, el){
+    document.querySelectorAll('.form-wrapper').forEach(f => f.classList.remove('show'));
+    document.querySelectorAll('.contact__tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('show');
+    el.classList.add('active');
+  }
+
+  /* ===== Аккордеон ===== */
+  function toggleValue(btn){
+    const val = btn.closest('.value');
+    val.classList.toggle('open');
+  }
+
+  /* ===== Появление при скролле ===== */
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ===== Скрытие пре-лоадера ===== */
+  window.addEventListener('load', () => {
+    const p = document.getElementById('preloader');
+    p.style.opacity = '0';
+    setTimeout(() => p.remove(), 400);
+  });
+</script>
+
+</body>
+</html>
